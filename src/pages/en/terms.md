@@ -6,7 +6,7 @@ description: Plain-language terms for using the public pages, content, and servi
 subtitle: Simple terms for browsing, sharing, and referencing this site.
 ---
 
-_Last updated: November 27, 2026_
+_Last updated: November 29, 2026_
 
 ## Acceptance
 
@@ -36,13 +36,12 @@ This site and its public content are provided on an “as is” basis and do not
 
 ## Third-Party Services
 
-This site links to or integrates with third-party platforms including Notion, Formbricks, Cal.com, Loops, GitHub Pages / Vercel, Umami, and social platforms (X, Threads, LinkedIn, Facebook, Medium, and Vocus). Except as stated in a dedicated paid service agreement, I am not responsible for third-party platforms' content, availability, or policies.
+This site links to or integrates with third-party platforms including Notion, Formbricks, Cal.com, Loops, GitHub Pages / Vercel, Umami, and social platforms (X, Threads, LinkedIn, Facebook, Medium, and Vocus); LINE is used strictly for customer support for applicants and paying clients. Except as stated in a dedicated paid service agreement, I am not responsible for third-party platforms' content, availability, or policies.
 
 ## Governing Law, Updates, and Contact
 
 These terms are governed by the laws of the Republic of China (Taiwan) and may be updated as the site evolves. The version published on this page is the current version.
 
-For questions about these terms, contact:
-
-- **KL KUO (郭耿綸)**
-- Email: [kl@klkuo.guru](mailto:kl@klkuo.guru)
+- **Contact:** KL KUO (郭耿綸)
+- **Email:** [kl@klkuo.guru](mailto:kl@klkuo.guru)
+- **Reply time:** Within 48 hours on weekdays and 72 hours on weekends and public holidays (auto-reply enabled with return date during extended holidays or special breaks).
