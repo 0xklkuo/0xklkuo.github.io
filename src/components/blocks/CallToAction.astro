@@ -1,0 +1,36 @@
+---
+import Headline from './Headline.astro';
+import Section from './Section.astro';
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title: string;
+  subtitle?: string;
+  tone?: 'plain' | 'soft';
+}
+
+const { id, tagline, title, subtitle, tone } = Astro.props;
+---
+
+<Section id={id} tone={tone}>
+  <div
+    class="mx-auto max-w-3xl rounded-[1.75rem] border border-(--border-muted) bg-(--surface-soft) p-8 text-center shadow-xl shadow-black/5 sm:p-10 dark:shadow-none"
+  >
+    <Headline tagline={tagline} title={title} subtitle={subtitle} class="mb-6 md:mb-6" />
+    {
+      Astro.slots.has('content') && (
+        <div class="space-y-4 text-lg leading-8">
+          <slot name="content" />
+        </div>
+      )
+    }
+    {
+      Astro.slots.has('actions') && (
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+</Section>

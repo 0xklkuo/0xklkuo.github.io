@@ -3,7 +3,16 @@ import { icons as tablerIcons } from '@iconify-json/tabler';
 
 import type { SocialIconName } from '../../lib/site-content';
 
-type IconName = SocialIconName | 'calendar' | 'clock' | 'moon' | 'sun' | 'user';
+type IconName =
+  | SocialIconName
+  | 'arrow-right'
+  | 'calendar'
+  | 'calendar-event'
+  | 'check'
+  | 'clock'
+  | 'moon'
+  | 'sun'
+  | 'user';
 
 interface Props {
   name: IconName;

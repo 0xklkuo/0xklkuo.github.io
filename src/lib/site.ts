@@ -28,8 +28,8 @@ export const site = {
     'A slash dad exploring nature and technology to build a better life under real constraints.',
   url: 'https://klkuo.guru',
   domain: 'klkuo.guru',
-  email: 'hey@klkuo.guru',
-  defaultLocale: 'en',
+  email: 'kl@klkuo.guru',
+  defaultLocale: 'zh',
   locales: Object.keys(localeMetadata) as Locale[],
   owner: 'KL KUO <https://klkuo.guru>',
 } as const;

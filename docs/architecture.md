@@ -14,15 +14,18 @@
 
 - `src/lib/site.ts` stores site-wide constants and locale metadata.
 - `src/lib/i18n.ts` handles locale validation, pathname normalization, locale switching, and localized route building.
-- Locale-specific presentation copy lives in `src/lib/site-content.ts`.
+- Locale-specific shell copy (navigation, blog labels, footer) lives in `src/lib/site-content.ts`.
+- Home and Founding copy lives in typed zh/en maps under `src/lib/content/` (`home.ts`, `founding.ts`), guarded by `content.test.ts` (no prices, required notices, locale parity).
+- `src/lib/booking.ts` owns the Cal.com fit-call URL, the fit-call length, button labels, booking placements, Umami event names, and the offer prefill.
 - Locale-specific full-page content remains readable in `src/pages/en/` and `src/pages/zh/`, with `about` in MDX and `privacy` / `terms` in Markdown.
 
 ### 2. Layout and Shared Shell
 
 - `src/layouts/BaseLayout.astro` owns global metadata, canonical and alternate links, global theme bootstrapping, and analytics injection.
-- `src/layouts/SiteLayout.astro` composes the shared shell.
+- `src/layouts/SiteLayout.astro` composes the shared shell. Pages pass `fullWidth` to render full-bleed block sections; other pages keep the centered container.
 - `src/layouts/MarkdownPageLayout.astro` keeps locale-specific Markdown/MDX pages aligned with the same shell and resolves optional `socialImage` frontmatter (`~/assets/images/...` or a public image URL) for sharing metadata.
-- `src/components/site/` contains reusable navigation, footer, theme toggle, icons, analytics, and social links.
+- `src/components/site/` contains reusable navigation, footer, theme toggle, icons, analytics, social links, `BookingButton`, and `LinkButton`.
+- `src/components/blocks/` contains the page blocks (`Section`, `Headline`, `Hero`, `Content`, `Cards`, `Card`, `CallToAction`, `Checklist`). Pages compose them with `<Fragment slot="content|actions|image">`, the block-fragment style carried over from the archived site.
 
 ### 3. Content and Blog Model
 
@@ -33,8 +36,8 @@
 
 ### 4. Route Layer
 
-- `src/pages/index.astro` redirects `/` to `/en/`.
-- `src/pages/[locale]/` contains the shared locale-aware implementations for home, blog index, post detail, and tag archive routes.
+- `src/pages/index.astro` redirects `/` to the default locale (`/zh/`).
+- `src/pages/[locale]/` contains the shared locale-aware implementations for home, founding, blog index, post detail, and tag archive routes.
 - `src/pages/en/` and `src/pages/zh/` contain the locale-specific full-page Markdown/MDX documents such as `about`, `privacy`, and `terms`.
 - `src/pages/404.astro` provides a static recovery page with locale entry links.
 
@@ -43,20 +46,33 @@
 The site intentionally keeps client behavior small:
 
 - theme preference persistence
-- optional analytics script loading in production
+- optional analytics script loading in production; booking clicks are tracked declaratively with Umami `data-umami-event` attributes, so no extra script is needed
 - Astro opt-in prefetching on selected internal links such as primary navigation, blog cards, tags, legal links, and recovery links
 
 ## Routing Model
 
-- `/` → redirect page to `/en/`
-- `/[locale]/` → locale home page
+- `/` → redirect page to `/zh/`
+- `/[locale]/` → locale home page (hub)
 - `/[locale]/about/` → locale-specific about page
+- `/[locale]/founding/` → founding offers page (anchors: `#apcs`, `#genesiskills`, `#lifecogamer`, `#gatheread`)
 - `/[locale]/privacy/` and `/[locale]/terms/` → locale-specific Markdown pages under `src/pages/en/` and `src/pages/zh/`
 - `/[locale]/blog/` → locale blog index
 - `/[locale]/[slug]/` → locale blog post detail route
 - `/[locale]/tag/[tag]/` → locale tag archive
 
 Reserved top-level slugs prevent blog posts from colliding with fixed site routes.
+
+## Booking and Measurement
+
+Every booking button links to `https://cal.com/klkuo/fit-call` in a new tab and carries:
+
+- `data-umami-event="book-call-<placement>"` and `data-umami-event-locale`
+- `utm_source=klkuo.guru` and `utm_content=<placement>` for Cal.com's UTM tracking
+- on the Founding offer buttons, `offer=<option label>` to prefill the Cal.com booking question whose identifier is `offer`
+
+Placements: `header`, `home-hero`, `about`, `founding-top`, `founding-apcs`, `founding-genesiskills`, `founding-lifecogamer`, `founding-gatheread`, `founding-bottom`. Umami records the page URL with each event, so header clicks can be split by page.
+
+If the Cal.com question identifier or option labels change, update `bookingOfferOptionLabels` in `src/lib/booking.ts`; Cal.com ignores prefill values that don't match.
 
 ## Locale and Alternate-Link Behavior
 

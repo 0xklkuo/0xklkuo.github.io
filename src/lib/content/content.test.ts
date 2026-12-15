@@ -1,0 +1,110 @@
+import { readFileSync } from 'node:fs';
+
+import { describe, expect, it } from 'vitest';
+
+import { BOOKING_OFFERS, FIT_CALL_MINUTES } from '../booking';
+import { LOCALES } from '../i18n';
+import { APCS_DISCLAIMER_ZH, foundingContent } from './founding';
+import { homeContent } from './home';
+
+// Q87: no prices on any public page before February 2027.
+const PRICE_PATTERN =
+  /NT\$|\$\s?\d|\d[\d,]*\s*元|元\s*\/|per (hour|lesson|session)|每(小時|堂)\s*\d/i;
+
+const publicPageFiles = [
+  'src/pages/zh/about.mdx',
+  'src/pages/en/about.mdx',
+  'src/pages/zh/terms.md',
+  'src/pages/en/terms.md',
+  'src/pages/zh/privacy.md',
+  'src/pages/en/privacy.md',
+];
+
+function collectStrings(value: unknown): string[] {
+  if (typeof value === 'string') {
+    return [value];
+  }
+
+  if (Array.isArray(value)) {
+    return value.flatMap(collectStrings);
+  }
+
+  if (value && typeof value === 'object') {
+    return Object.values(value).flatMap(collectStrings);
+  }
+
+  return [];
+}
+
+describe('public copy guardrails', () => {
+  it('never shows a price on Home, Founding, About, Terms, or Privacy', () => {
+    const copy = [...collectStrings(homeContent), ...collectStrings(foundingContent)];
+
+    expect(copy.filter((text) => PRICE_PATTERN.test(text))).toEqual([]);
+
+    for (const file of publicPageFiles) {
+      expect(readFileSync(file, 'utf8')).not.toMatch(PRICE_PATTERN);
+    }
+  });
+
+  it('keeps the APCS non-affiliation notice and the no-guarantee line on Founding', () => {
+    expect(foundingContent.zh.apcs.disclaimer).toBe(APCS_DISCLAIMER_ZH);
+    expect(foundingContent.zh.apcs.details.join('')).toContain('不保證級分、分數或錄取');
+    expect(foundingContent.en.apcs.details.join('')).toMatch(/No guaranteed levels/);
+    expect(foundingContent.en.apcs.disclaimer).toMatch(/not affiliated/);
+  });
+
+  it('keeps the Life Cogamer non-medical notice in every locale', () => {
+    for (const locale of LOCALES) {
+      const lifeCogamer = foundingContent[locale].adults.offers.find(
+        (offer) => offer.offer === 'lifecogamer',
+      );
+
+      expect(lifeCogamer?.note).toBeTruthy();
+    }
+
+    expect(foundingContent.zh.adults.offers.find((o) => o.offer === 'lifecogamer')?.note).toContain(
+      '不提供醫療建議',
+    );
+  });
+
+  it('lists the three standby offers in the same order in every locale', () => {
+    const standbyOffers = BOOKING_OFFERS.filter((offer) => offer !== 'apcs');
+
+    for (const locale of LOCALES) {
+      expect([...foundingContent[locale].adults.offers.map((offer) => offer.offer)].sort()).toEqual(
+        [...standbyOffers].sort(),
+      );
+    }
+
+    expect(foundingContent.en.adults.offers.map((offer) => offer.offer)).toEqual(
+      foundingContent.zh.adults.offers.map((offer) => offer.offer),
+    );
+  });
+
+  it('keeps zh and en copy structurally in parity', () => {
+    const shape = (locale: (typeof LOCALES)[number]) => ({
+      homeFoundingLines: homeContent[locale].founding.lines.length,
+      homeAboutLines: homeContent[locale].about.lines.length,
+      apcsStrategy: foundingContent[locale].apcs.strategy.length,
+      apcsSessionItems: foundingContent[locale].apcs.sessionItems.length,
+      apcsDetails: foundingContent[locale].apcs.details.length,
+      exchangeItems: foundingContent[locale].exchange.items.length,
+    });
+
+    expect(shape('en')).toEqual(shape('zh'));
+  });
+
+  it('states the fit-call length from the booking config', () => {
+    for (const locale of LOCALES) {
+      expect(foundingContent[locale].closing.body).toContain(String(FIT_CALL_MINUTES));
+    }
+  });
+
+  it('keeps the Home work-hours claim consistent with the About page', () => {
+    const aboutZh = readFileSync('src/pages/zh/about.mdx', 'utf8');
+
+    expect(aboutZh).toContain('將近 100 小時');
+    expect(homeContent.zh.about.lines.join('')).toContain('將近 100 小時');
+  });
+});

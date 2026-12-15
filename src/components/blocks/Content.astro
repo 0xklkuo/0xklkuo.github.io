@@ -1,0 +1,39 @@
+---
+import Headline from './Headline.astro';
+import Section from './Section.astro';
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  tone?: 'plain' | 'soft';
+  isReversed?: boolean;
+}
+
+const { id, tagline, title, subtitle, tone, isReversed = false } = Astro.props;
+const hasImage = Astro.slots.has('image');
+---
+
+<Section id={id} tone={tone}>
+  <Headline tagline={tagline} title={title} subtitle={subtitle} />
+  <div class:list={['grid items-center gap-10', hasImage && 'md:grid-cols-2 md:gap-16']}>
+    {
+      hasImage && (
+        <div class:list={[isReversed && 'md:order-last']}>
+          <slot name="image" />
+        </div>
+      )
+    }
+    <div class:list={['space-y-5 text-lg leading-8', !hasImage && 'mx-auto w-full max-w-3xl']}>
+      <slot name="content" />
+      {
+        Astro.slots.has('actions') && (
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <slot name="actions" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</Section>

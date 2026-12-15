@@ -11,6 +11,12 @@
 | 4         | Optional analytics integration and GitHub Pages deployment workflow |
 | 5         | Final hardening, route consolidation, cleanup, and handoff          |
 
+## Post-Rewrite Changes
+
+| Change                        | Outcome                                                                                                                                                                           |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Founding-season site refactor | Header Home · About · Founding + booking button; footer Terms · Privacy · field notes; block-composed Home and Founding pages; Umami events on every booking button; `/` → `/zh/` |
+
 ## Milestone 5 Outcome
 
 This final pass closes the rewrite by:

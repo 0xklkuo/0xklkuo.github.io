@@ -48,7 +48,14 @@ export type BlogTag = {
   path: string;
 };
 
-export const RESERVED_BLOG_SLUGS = ['about', 'privacy', 'terms', 'blog', 'tag'] as const;
+export const RESERVED_BLOG_SLUGS = [
+  'about',
+  'founding',
+  'privacy',
+  'terms',
+  'blog',
+  'tag',
+] as const;
 
 const reservedBlogSlugSet = new Set<string>(RESERVED_BLOG_SLUGS);
 const blogDateFormatters = new Map<Locale, Intl.DateTimeFormat>();

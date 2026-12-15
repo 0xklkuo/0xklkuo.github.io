@@ -20,7 +20,7 @@ export default defineConfig({
     rehypePlugins: [[externalLinksRehypePlugin, { site: siteUrl }]],
   },
   i18n: {
-    defaultLocale: 'en',
+    defaultLocale: 'zh',
     locales: ['en', 'zh'],
     routing: {
       prefixDefaultLocale: true,

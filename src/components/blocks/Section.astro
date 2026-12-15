@@ -1,0 +1,30 @@
+---
+interface Props {
+  id?: string;
+  tone?: 'plain' | 'soft';
+  class?: string;
+  containerClass?: string;
+}
+
+const { id, tone = 'plain', class: className, containerClass } = Astro.props;
+---
+
+<section id={id} class:list={['relative isolate scroll-mt-6', className]}>
+  <div
+    aria-hidden="true"
+    class:list={[
+      'pointer-events-none absolute inset-0 -z-10',
+      tone === 'soft' && 'bg-(--surface-soft)',
+    ]}
+  >
+    <slot name="bg" />
+  </div>
+  <div
+    class:list={[
+      'relative mx-auto w-full max-w-6xl px-6 py-14 sm:px-8 md:py-20 lg:px-10',
+      containerClass,
+    ]}
+  >
+    <slot />
+  </div>
+</section>

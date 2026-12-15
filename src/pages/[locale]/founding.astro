@@ -1,0 +1,111 @@
+---
+import CallToAction from '../../components/blocks/CallToAction.astro';
+import Card from '../../components/blocks/Card.astro';
+import Cards from '../../components/blocks/Cards.astro';
+import Checklist from '../../components/blocks/Checklist.astro';
+import Content from '../../components/blocks/Content.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import BookingButton from '../../components/site/BookingButton.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getFoundingOfferPlacement } from '../../lib/booking';
+import { foundingContent } from '../../lib/content/founding';
+import { LOCALES, getLocalizedPath, type Locale } from '../../lib/i18n';
+import SocialImage from '../../assets/images/profile/klkuo.guru-horizonal.png';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const content = foundingContent[locale];
+---
+
+<SiteLayout
+  locale={locale}
+  title={content.meta.title}
+  description={content.meta.description}
+  canonicalPath={getLocalizedPath(locale, 'founding')}
+  socialImage={SocialImage.src}
+  socialImageAlt={content.meta.title}
+  fullWidth
+>
+  <Hero title={content.hero.title} subtitle={content.hero.subtitle}>
+    <Fragment slot="content">
+      <p>{content.hero.body}</p>
+    </Fragment>
+    <Fragment slot="actions">
+      <BookingButton locale={locale} placement="founding-top" />
+    </Fragment>
+  </Hero>
+
+  <Content
+    id="apcs"
+    tagline={content.apcs.tagline}
+    title={content.apcs.title}
+    subtitle={content.apcs.audience}
+    tone="soft"
+  >
+    <Fragment slot="content">
+      {content.apcs.strategy.map((paragraph) => <p>{paragraph}</p>)}
+      <div
+        class="rounded-[1.75rem] border border-(--border-muted) bg-(--color-page) p-6 text-base leading-7 sm:p-8"
+      >
+        <p class="font-semibold text-(--color-heading)">{content.apcs.sessionTitle}</p>
+        <Checklist items={content.apcs.sessionItems} class="mt-4" />
+      </div>
+      {content.apcs.details.map((paragraph) => <p>{paragraph}</p>)}
+    </Fragment>
+    <Fragment slot="actions">
+      <BookingButton locale={locale} placement="founding-apcs" offer="apcs" />
+      <p class="w-full text-sm leading-6 text-(--color-muted)">{content.apcs.disclaimer}</p>
+    </Fragment>
+  </Content>
+
+  <Cards id="adults" tagline={content.adults.tagline} title={content.adults.title}>
+    {
+      content.adults.offers.map((offer) => (
+        <Card id={offer.offer} tagline={offer.category} title={offer.name}>
+          <Fragment slot="content">
+            {offer.description.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+            <p>
+              <strong class="text-(--color-heading)">{content.adults.sessionLabel}</strong>
+              {offer.session}
+            </p>
+            {offer.note && <p class="text-sm leading-6 text-(--color-muted)">{offer.note}</p>}
+          </Fragment>
+          <Fragment slot="actions">
+            <BookingButton
+              locale={locale}
+              placement={getFoundingOfferPlacement(offer.offer)}
+              offer={offer.offer}
+            />
+          </Fragment>
+        </Card>
+      ))
+    }
+  </Cards>
+
+  <Content id="exchange" title={content.exchange.title} tone="soft">
+    <Fragment slot="content">
+      <Checklist items={content.exchange.items} />
+    </Fragment>
+  </Content>
+
+  <CallToAction id="start" title={content.closing.title}>
+    <Fragment slot="content">
+      <p>{content.closing.body}</p>
+    </Fragment>
+    <Fragment slot="actions">
+      <BookingButton locale={locale} placement="founding-bottom" />
+    </Fragment>
+  </CallToAction>
+</SiteLayout>

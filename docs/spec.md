@@ -6,8 +6,10 @@ Keep `klkuo.guru` as a small, static-first personal site that is easy to underst
 
 ## Current Product Direction
 
-- The site is a public, content-led website with localized experiences for `en` and `zh`.
-- `/` redirects to `/en/`.
+- The site is a public, content-led website with localized experiences for `en` and `zh`. `zh` is the primary locale because every customer touchpoint is zh-TW.
+- `/` redirects to `/zh/`, and `x-default` hreflang points to the `zh` route.
+- During the founding season (to 2027-01-30) the site converts visitors into a Cal.com fit call: Home is a hub, About tells KL's story, and Founding presents the offers. All three end in the same booking button.
+- The header shows Home, About, Founding, and the booking button. The footer holds Terms, Privacy, and the field notes (blog).
 - The blog index lives at `/[locale]/blog/`.
 - Blog post detail pages keep the established locale-root slug shape where practical, such as `/en/my-post/`.
 - Tag archives live at `/[locale]/tag/[tag]/`.
@@ -33,6 +35,8 @@ Keep `klkuo.guru` as a small, static-first personal site that is easy to underst
 - Static blog pages generated from content collections
 - Static tag archive pages generated from blog tags
 - Locale-specific long-form about pages
+- Block-composed Home and Founding pages (`/[locale]/` and `/[locale]/founding/`) with copy in typed content maps
+- A booking button (`BookingButton`) in the header and on Home, About, and Founding, linking to the Cal.com fit call with a unique Umami event per placement
 
 ### UX and Performance
 
@@ -53,6 +57,12 @@ Keep `klkuo.guru` as a small, static-first personal site that is easy to underst
 - Sitemap generation
 - Semantic content structure
 - Estimated reading time on blog posts
+
+### Copy Guardrails
+
+- No prices on any public page before February 2027 (enforced by a test).
+- The APCS non-affiliation notice, the no-guarantee line, and the Life Cogamer non-medical notice stay on Founding (enforced by tests).
+- Customer-facing words change only with KL's approval; the zh About page is KL's hand-final text.
 
 ### Validation and Operations
 

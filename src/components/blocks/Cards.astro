@@ -1,0 +1,24 @@
+---
+import Headline from './Headline.astro';
+import Section from './Section.astro';
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  tone?: 'plain' | 'soft';
+  columns?: 2 | 3;
+}
+
+const { id, tagline, title, subtitle, tone, columns = 3 } = Astro.props;
+---
+
+<Section id={id} tone={tone}>
+  <Headline tagline={tagline} title={title} subtitle={subtitle} />
+  <div
+    class:list={['grid gap-6', columns === 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2']}
+  >
+    <slot />
+  </div>
+</Section>

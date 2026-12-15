@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+
+import {
+  bookingLabels,
+  getBookingEventName,
+  getBookingHref,
+  type BookingOffer,
+  type BookingPlacement,
+} from '../../lib/booking';
+import { type Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  placement: BookingPlacement;
+  offer?: BookingOffer;
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { locale, placement, offer, size = 'md', class: className } = Astro.props;
+const { label, newTabHint } = bookingLabels[locale];
+---
+
+<a
+  href={getBookingHref(placement, offer)}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-umami-event={getBookingEventName(placement)}
+  data-umami-event-locale={locale}
+  data-booking-placement={placement}
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-full border border-(--color-primary) bg-(--color-primary) font-semibold text-white! no-underline shadow-sm transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary)',
+    size === 'sm' ? 'px-4 py-1.5 text-sm' : 'px-6 py-3 text-base',
+    className,
+  ]}
+>
+  <Icon name="calendar-event" class={size === 'sm' ? 'size-4' : 'size-5'} />
+  <span>{label}</span>
+  <span class="sr-only">{newTabHint}</span>
+</a>

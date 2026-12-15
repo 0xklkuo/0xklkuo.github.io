@@ -21,6 +21,7 @@ interface Props {
   noindex?: boolean;
   publishedTime?: Date;
   modifiedTime?: Date;
+  fullWidth?: boolean;
 }
 
 const {
@@ -38,7 +39,9 @@ const {
   noindex,
   publishedTime,
   modifiedTime,
+  fullWidth = false,
 } = Astro.props;
+const containerClass = 'mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10';
 ---
 
 <BaseLayout
@@ -56,9 +59,21 @@ const {
   publishedTime={publishedTime}
   modifiedTime={modifiedTime}
 >
-  <Header locale={locale} pathname={canonicalPath} alternatePathname={alternatePathname} />
-  <div class="flex-1 py-12">
-    <slot />
+  <div class:list={[containerClass, 'pt-8']}>
+    <Header locale={locale} pathname={canonicalPath} alternatePathname={alternatePathname} />
   </div>
-  <Footer locale={locale} />
+  {
+    fullWidth ? (
+      <div class="flex-1">
+        <slot />
+      </div>
+    ) : (
+      <div class:list={[containerClass, 'flex-1 py-12']}>
+        <slot />
+      </div>
+    )
+  }
+  <div class:list={[containerClass, 'pb-8']}>
+    <Footer locale={locale} fullWidth={fullWidth} />
+  </div>
 </BaseLayout>
