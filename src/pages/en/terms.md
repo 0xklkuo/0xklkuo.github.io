@@ -33,7 +33,7 @@ Paid online tutoring, advisory, mastermind, and 1-on-1 coaching services (includ
 
 - **IntenT²utor (APCS prep):** This is independent tutoring, not affiliated with the Ministry of Education or the APCS organizers at National Taiwan Normal University. Practice advice does not guarantee any level, score, or admission. Exam dates and rules follow the latest announcements on the official APCS site.
 - **GenesiS²kills (AI transformation advisory):** Free sessions need no confidential company data, and please do not share any.
-- **Life Cogamer (energy management):** This service covers habits and scheduling. It does not provide medical advice and collects no health or wearable data.
+- **Life Cogamer (energy management coaching):** This service covers habits and scheduling. It does not provide medical advice and collects no health or wearable data.
 - **GatheR²ead (book mastermind):** Please share only what you are comfortable sharing with the group.
 
 ## Permitted Use

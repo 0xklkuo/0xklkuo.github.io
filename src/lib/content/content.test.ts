@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { BOOKING_OFFERS, FIT_CALL_MINUTES } from '../booking';
+import { FIT_CALL_MINUTES, FOUNDING_OFFERS, offerLabels } from '../booking';
 import { LOCALES } from '../i18n';
 import { APCS_DISCLAIMER_ZH, foundingContent } from './founding';
 import { homeContent } from './home';
@@ -19,6 +19,10 @@ const publicPageFiles = [
   'src/pages/zh/privacy.md',
   'src/pages/en/privacy.md',
 ];
+
+// Short or old offer names that must always carry their full suffix.
+const STALE_OFFER_NAME_PATTERN =
+  /能量管理(?!教練)|AI 轉型(?!顧問)|[Ee]nergy management(?! coaching)|AI transformation(?! advisory)|APCS Prep/;
 
 function collectStrings(value: unknown): string[] {
   if (typeof value === 'string') {
@@ -48,10 +52,30 @@ describe('public copy guardrails', () => {
   });
 
   it('keeps the APCS non-affiliation notice and the no-guarantee line on Founding', () => {
-    expect(foundingContent.zh.apcs.disclaimer).toBe(APCS_DISCLAIMER_ZH);
-    expect(foundingContent.zh.apcs.details.join('')).toContain('不保證級分、分數或錄取');
-    expect(foundingContent.en.apcs.details.join('')).toMatch(/No guaranteed levels/);
-    expect(foundingContent.en.apcs.disclaimer).toMatch(/not affiliated/);
+    expect(foundingContent.zh.intentutorapcs.disclaimer).toBe(APCS_DISCLAIMER_ZH);
+    expect(foundingContent.zh.intentutorapcs.details.join('')).toContain('不保證級分、分數或錄取');
+    expect(foundingContent.en.intentutorapcs.details.join('')).toMatch(/No guaranteed levels/);
+    expect(foundingContent.en.intentutorapcs.disclaimer).toMatch(/not affiliated/);
+  });
+
+  it('uses the canonical offer names everywhere', () => {
+    const copy = [...collectStrings(homeContent), ...collectStrings(foundingContent)];
+
+    expect(copy.filter((text) => STALE_OFFER_NAME_PATTERN.test(text))).toEqual([]);
+
+    for (const file of publicPageFiles) {
+      expect(readFileSync(file, 'utf8')).not.toMatch(STALE_OFFER_NAME_PATTERN);
+    }
+
+    for (const locale of LOCALES) {
+      expect(foundingContent[locale].intentutorapcs.title).toContain(
+        offerLabels[locale].intentutorapcs,
+      );
+
+      for (const offer of foundingContent[locale].adults.offers) {
+        expect(offer.category).toBe(offerLabels[locale][offer.offer]);
+      }
+    }
   });
 
   it('keeps the Life Cogamer non-medical notice in every locale', () => {
@@ -69,7 +93,7 @@ describe('public copy guardrails', () => {
   });
 
   it('lists the three standby offers in the same order in every locale', () => {
-    const standbyOffers = BOOKING_OFFERS.filter((offer) => offer !== 'apcs');
+    const standbyOffers = FOUNDING_OFFERS.filter((offer) => offer !== 'intentutorapcs');
 
     for (const locale of LOCALES) {
       expect([...foundingContent[locale].adults.offers.map((offer) => offer.offer)].sort()).toEqual(
@@ -86,9 +110,9 @@ describe('public copy guardrails', () => {
     const shape = (locale: (typeof LOCALES)[number]) => ({
       homeFoundingLines: homeContent[locale].founding.lines.length,
       homeAboutLines: homeContent[locale].about.lines.length,
-      apcsStrategy: foundingContent[locale].apcs.strategy.length,
-      apcsSessionItems: foundingContent[locale].apcs.sessionItems.length,
-      apcsDetails: foundingContent[locale].apcs.details.length,
+      apcsStrategy: foundingContent[locale].intentutorapcs.strategy.length,
+      apcsSessionItems: foundingContent[locale].intentutorapcs.sessionItems.length,
+      apcsDetails: foundingContent[locale].intentutorapcs.details.length,
       exchangeItems: foundingContent[locale].exchange.items.length,
     });
 

@@ -54,7 +54,7 @@ The site intentionally keeps client behavior small:
 - `/` → redirect page to `/zh/`
 - `/[locale]/` → locale home page (hub)
 - `/[locale]/about/` → locale-specific about page
-- `/[locale]/founding/` → founding offers page (anchors: `#apcs`, `#genesiskills`, `#lifecogamer`, `#gatheread`)
+- `/[locale]/founding/` → founding offers page (anchors: `#intentutorapcs`, `#genesiskills`, `#lifecogamer`, `#gatheread`)
 - `/[locale]/privacy/` and `/[locale]/terms/` → locale-specific Markdown pages under `src/pages/en/` and `src/pages/zh/`
 - `/[locale]/blog/` → locale blog index
 - `/[locale]/[slug]/` → locale blog post detail route
@@ -70,9 +70,21 @@ Every booking button links to `https://cal.com/klkuo/fit-call` in a new tab and 
 - `utm_source=klkuo.guru` and `utm_content=<placement>` for Cal.com's UTM tracking
 - on the Founding offer buttons, `offer=<option label>` to prefill the Cal.com booking question whose identifier is `offer`
 
-Placements: `header`, `home-hero`, `about`, `founding-top`, `founding-apcs`, `founding-genesiskills`, `founding-lifecogamer`, `founding-gatheread`, `founding-bottom`. Umami records the page URL with each event, so header clicks can be split by page.
+Placements: `header`, `home-hero`, `about`, `founding-top`, `founding-intentutorapcs`, `founding-genesiskills`, `founding-lifecogamer`, `founding-gatheread`, `founding-bottom`. Umami records the page URL with each event, so header clicks can be split by page.
 
-If the Cal.com question identifier or option labels change, update `bookingOfferOptionLabels` in `src/lib/booking.ts`; Cal.com ignores prefill values that don't match.
+Offer keys and names live in `src/lib/booking.ts`:
+
+| Key              | zh (Cal.com option) | en                          |
+| ---------------- | ------------------- | --------------------------- |
+| `intentutorapcs` | APCS 衝刺           | APCS prep                   |
+| `intentutorepo`  | 學習歷程陪跑        | Learning portfolio coaching |
+| `genesiskills`   | AI 轉型顧問         | AI transformation advisory  |
+| `lifecogamer`    | 能量管理教練        | Energy management coaching  |
+| `gatheread`      | 讀書私董會          | Book mastermind             |
+
+`FOUNDING_OFFERS` lists the offers with a block and button on Founding. `intentutorepo` is reserved for when 學習歷程陪跑 opens: add it to `FOUNDING_OFFERS`, add a `founding-intentutorepo` placement, and add its Founding copy. Founding card categories and titles read from these labels, and a test blocks short forms (「能量管理」 without 教練, 「AI 轉型」 without 顧問) on public pages.
+
+If the Cal.com question identifier or option labels change, update `bookingOfferOptionLabels`; Cal.com ignores prefill values that don't match.
 
 ## Locale and Alternate-Link Behavior
 

@@ -1,8 +1,8 @@
-import { FIT_CALL_MINUTES, type BookingOffer } from '../booking';
+import { FIT_CALL_MINUTES, offerLabels, type FoundingOffer } from '../booking';
 import type { Locale } from '../i18n';
 
 export type StandbyOffer = {
-  offer: Exclude<BookingOffer, 'apcs'>;
+  offer: Exclude<FoundingOffer, 'intentutorapcs'>;
   name: string;
   category: string;
   description: string[];
@@ -20,7 +20,7 @@ export type FoundingContent = {
     subtitle: string;
     body: string;
   };
-  apcs: {
+  intentutorapcs: {
     tagline: string;
     title: string;
     audience: string;
@@ -53,16 +53,16 @@ export const foundingContent: Record<Locale, FoundingContent> = {
     meta: {
       title: '創始玩家招募中',
       description:
-        '給爆忙的專業人士與父母：先免費玩一次，再決定要不要一起玩。APCS 衝刺免費診斷，以及 AI 轉型顧問、能量管理、讀書私董會的免費體驗。',
+        '給爆忙的專業人士與父母：先免費玩一次，再決定要不要一起玩。APCS 衝刺免費診斷，以及 AI 轉型顧問、能量管理教練、讀書私董會的免費體驗。',
     },
     hero: {
       title: '創始玩家招募中',
       subtitle: '給爆忙的專業人士與父母：先免費玩一次，再決定要不要一起玩。',
       body: '2027 年 2 月前，我不收任何費用。你用一次免費體驗，換一份誠實的回饋。',
     },
-    apcs: {
+    intentutorapcs: {
       tagline: '🚀 孩子升學',
-      title: '意徒 IntenT²utor：APCS 衝刺',
+      title: `意徒 IntenT²utor：${offerLabels.zh.intentutorapcs}`,
       audience: '給高一、高二想靠 APCS 衝資工、資安科系的學生，和他們的爸媽。',
       strategy: [
         'APCS 實作不是挑越難越好。選你能穩定拿到 150 分以上的最高題本，用最少的時間拿到最適合的級分。',
@@ -90,7 +90,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         {
           offer: 'genesiskills',
           name: '始技 GenesiS²kills',
-          category: 'AI 轉型顧問',
+          category: offerLabels.zh.genesiskills,
           description: [
             '給公司正在導入 AI 的團隊主管。工具、流程一直在換，等著你拍板的決定卻越堆越多。',
           ],
@@ -99,7 +99,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         {
           offer: 'lifecogamer',
           name: '玩人 Life Cogamer',
-          category: '能量管理',
+          category: offerLabels.zh.lifecogamer,
           description: ['給時間、精力、專注力總是不夠用的忙碌專業人士與父母。一對一。'],
           session:
             '一次時間與行事曆盤點，找出一週裡最耗你精神的地方。不需要任何健康或穿戴裝置資料。',
@@ -108,7 +108,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         {
           offer: 'gatheread',
           name: '聚讀 GatheR²ead',
-          category: '讀書私董會',
+          category: offerLabels.zh.gatheread,
           description: [
             '給卡在真實難題上的忙碌專業人士與父母。3–5 個跨領域的大人，一本書，一起激盪觀點、提煉解法。',
             '（私董會：一小群人輪流帶自己的難題，其他人幫忙想。）',
@@ -135,7 +135,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
     meta: {
       title: 'Founding players wanted',
       description:
-        'For busy professionals and parents: play once for free, then decide whether to keep playing together. A free APCS diagnosis, plus free sessions for AI transformation advisory, energy management, and a book mastermind.',
+        'For busy professionals and parents: play once for free, then decide whether to keep playing together. A free APCS diagnosis, plus free sessions for AI transformation advisory, energy management coaching, and a book mastermind.',
     },
     hero: {
       title: 'Founding players wanted',
@@ -143,9 +143,9 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         'For busy professionals and parents: play once for free, then decide whether to keep playing together.',
       body: 'Until February 2027, I charge nothing. You get one free session; I get your honest feedback. Sessions run on Taipei time.',
     },
-    apcs: {
+    intentutorapcs: {
       tagline: '🚀 For your teen',
-      title: 'IntenT²utor (意徒): APCS Prep',
+      title: `IntenT²utor (意徒): ${offerLabels.en.intentutorapcs}`,
       audience:
         'For 10th and 11th graders in Taiwan aiming for computer science or cybersecurity programs through APCS, and their parents.',
       strategy: [
@@ -175,7 +175,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         {
           offer: 'genesiskills',
           name: 'GenesiS²kills (始技)',
-          category: 'AI transformation advisory',
+          category: offerLabels.en.genesiskills,
           description: [
             'For team leads whose companies are adopting AI. Tools and workflows keep changing, and the decisions waiting on you keep piling up.',
           ],
@@ -185,7 +185,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         {
           offer: 'lifecogamer',
           name: 'Life Cogamer (玩人)',
-          category: 'Energy management',
+          category: offerLabels.en.lifecogamer,
           description: [
             'For busy professionals and parents always short on time, energy, and focus. One-to-one.',
           ],
@@ -196,7 +196,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         {
           offer: 'gatheread',
           name: 'GatheR²ead (聚讀)',
-          category: 'Book mastermind',
+          category: offerLabels.en.gatheread,
           description: [
             'For busy professionals and parents stuck on a real problem. 3–5 adults from different fields, one book, sharing perspectives and distilling solutions together.',
             '(A mastermind: a small group takes turns bringing a hard problem while the others help think it through.)',

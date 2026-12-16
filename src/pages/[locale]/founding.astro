@@ -46,25 +46,31 @@ const content = foundingContent[locale];
   </Hero>
 
   <Content
-    id="apcs"
-    tagline={content.apcs.tagline}
-    title={content.apcs.title}
-    subtitle={content.apcs.audience}
+    id="intentutorapcs"
+    tagline={content.intentutorapcs.tagline}
+    title={content.intentutorapcs.title}
+    subtitle={content.intentutorapcs.audience}
     tone="soft"
   >
     <Fragment slot="content">
-      {content.apcs.strategy.map((paragraph) => <p>{paragraph}</p>)}
+      {content.intentutorapcs.strategy.map((paragraph) => <p>{paragraph}</p>)}
       <div
         class="rounded-[1.75rem] border border-(--border-muted) bg-(--color-page) p-6 text-base leading-7 sm:p-8"
       >
-        <p class="font-semibold text-(--color-heading)">{content.apcs.sessionTitle}</p>
-        <Checklist items={content.apcs.sessionItems} class="mt-4" />
+        <p class="font-semibold text-(--color-heading)">{content.intentutorapcs.sessionTitle}</p>
+        <Checklist items={content.intentutorapcs.sessionItems} class="mt-4" />
       </div>
-      {content.apcs.details.map((paragraph) => <p>{paragraph}</p>)}
+      {content.intentutorapcs.details.map((paragraph) => <p>{paragraph}</p>)}
     </Fragment>
     <Fragment slot="actions">
-      <BookingButton locale={locale} placement="founding-apcs" offer="apcs" />
-      <p class="w-full text-sm leading-6 text-(--color-muted)">{content.apcs.disclaimer}</p>
+      <BookingButton
+        locale={locale}
+        placement={getFoundingOfferPlacement('intentutorapcs')}
+        offer="intentutorapcs"
+      />
+      <p class="w-full text-sm leading-6 text-(--color-muted)">
+        {content.intentutorapcs.disclaimer}
+      </p>
     </Fragment>
   </Content>
 

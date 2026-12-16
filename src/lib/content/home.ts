@@ -26,7 +26,7 @@ export const homeContent: Record<Locale, HomeContent> = {
   zh: {
     meta: {
       description:
-        '為爆忙專業父母打造的破局解方。孩子升學：APCS 衝刺；大人進化：AI 轉型 × 能量管理 × 讀書私董會。',
+        '為爆忙專業父母打造的破局解方。孩子升學：APCS 衝刺；大人進化：AI 轉型顧問 × 能量管理教練 × 讀書私董會。',
     },
     hero: {
       tagline: '無限玩家',
@@ -36,7 +36,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       title: '創始玩家招募中',
       lines: [
         '🚀 孩子升學：APCS 衝刺。免費 30 分鐘診斷，幫你選對題本、語言，寫下三個月練習路線。',
-        '☄️ 大人進化：AI 轉型 × 能量管理 × 讀書私董會，各有一次免費體驗。',
+        '☄️ 大人進化：AI 轉型顧問 × 能量管理教練 × 讀書私董會，各有一次免費體驗。',
       ],
       note: '2027 年 2 月前，不收任何費用。',
       action: '看創始方案',
@@ -55,7 +55,7 @@ export const homeContent: Record<Locale, HomeContent> = {
   en: {
     meta: {
       description:
-        'Breakthrough plays for busy professionals and parents. For your teen: APCS prep. For you: AI transformation, energy management, and a book mastermind.',
+        'Breakthrough plays for busy professionals and parents. For your teen: APCS prep. For you: AI transformation advisory, energy management coaching, and a book mastermind.',
     },
     hero: {
       tagline: 'Infinite Gamer',
@@ -65,7 +65,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       title: 'Founding players wanted',
       lines: [
         '🚀 For your teen: APCS prep. A free 30-minute diagnosis to pick the right level book and language, plus a written three-month practice route.',
-        '☄️ For you: AI transformation × energy management × book mastermind, each with one free session.',
+        '☄️ For you: AI transformation advisory × energy management coaching × book mastermind, each with one free session.',
       ],
       note: 'No fees of any kind before February 2027.',
       action: 'See the founding offers',
