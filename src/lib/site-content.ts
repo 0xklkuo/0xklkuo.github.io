@@ -14,6 +14,7 @@ type Link = {
 };
 
 type LocaleContent = {
+  description: string;
   nav: {
     home: string;
     about: string;
@@ -56,6 +57,8 @@ export const socialLinks: SocialLink[] = [
 
 export const siteContent: Record<Locale, LocaleContent> = {
   en: {
+    description:
+      'A dad with three swords: self × family × business. Always trying to play life as an infinite game, often stuck in finite ones. Breakthrough plays for busy professionals and parents. Founding players wanted.',
     nav: {
       home: 'Home',
       about: 'About',
@@ -91,6 +94,8 @@ export const siteContent: Record<Locale, LocaleContent> = {
     },
   },
   zh: {
+    description:
+      '老爸三刀流：自我 × 家庭 × 事業。總想把人生玩成無限遊戲，卻常困在有限賽局。為爆忙專業父母打造的破局解方，創始玩家招募中。',
     nav: {
       home: '首頁',
       about: '關於',

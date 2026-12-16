@@ -4,8 +4,11 @@ import Card from '../../components/blocks/Card.astro';
 import Cards from '../../components/blocks/Cards.astro';
 import Checklist from '../../components/blocks/Checklist.astro';
 import Content from '../../components/blocks/Content.astro';
+import Headline from '../../components/blocks/Headline.astro';
 import Hero from '../../components/blocks/Hero.astro';
+import Section from '../../components/blocks/Section.astro';
 import BookingButton from '../../components/site/BookingButton.astro';
+import LinkButton from '../../components/site/LinkButton.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getFoundingOfferPlacement } from '../../lib/booking';
 import { foundingContent } from '../../lib/content/founding';
@@ -44,6 +47,35 @@ const content = foundingContent[locale];
       <BookingButton locale={locale} placement="founding-top" />
     </Fragment>
   </Hero>
+
+  <Section id="why-me">
+    <Headline tagline={content.whyMe.tagline} title={content.whyMe.title} />
+    <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+      {
+        content.whyMe.points.map((point) => (
+          <Card title={point.title}>
+            <Fragment slot="content">
+              {point.body.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </Fragment>
+          </Card>
+        ))
+      }
+    </div>
+    <div class="mx-auto mt-10 max-w-3xl space-y-2 text-center text-lg leading-8">
+      {content.whyMe.closing.map((line) => <p>{line}</p>)}
+    </div>
+    <div class="mt-8 flex justify-center">
+      <LinkButton
+        href={getLocalizedPath(locale, 'about')}
+        data-umami-event="founding-why-me-about"
+        data-umami-event-locale={locale}
+      >
+        {content.whyMe.aboutAction}
+      </LinkButton>
+    </div>
+  </Section>
 
   <Content
     id="intentutorapcs"

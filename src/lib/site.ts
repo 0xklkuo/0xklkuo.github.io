@@ -24,8 +24,6 @@ export type Locale = keyof typeof localeMetadata;
 export const site = {
   name: 'KL KUO',
   tagline: 'Harmonize. Master. Play.',
-  description:
-    'A slash dad exploring nature and technology to build a better life under real constraints.',
   url: 'https://klkuo.guru',
   domain: 'klkuo.guru',
   email: 'kl@klkuo.guru',

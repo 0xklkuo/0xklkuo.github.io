@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { FIT_CALL_MINUTES, FOUNDING_OFFERS, offerLabels } from '../booking';
 import { LOCALES } from '../i18n';
+import { siteContent } from '../site-content';
 import { APCS_DISCLAIMER_ZH, foundingContent } from './founding';
 import { homeContent } from './home';
 
@@ -114,6 +115,8 @@ describe('public copy guardrails', () => {
       apcsSessionItems: foundingContent[locale].intentutorapcs.sessionItems.length,
       apcsDetails: foundingContent[locale].intentutorapcs.details.length,
       exchangeItems: foundingContent[locale].exchange.items.length,
+      whyMePoints: foundingContent[locale].whyMe.points.map((point) => point.body.length),
+      whyMeClosing: foundingContent[locale].whyMe.closing.length,
     });
 
     expect(shape('en')).toEqual(shape('zh'));
@@ -130,5 +133,24 @@ describe('public copy guardrails', () => {
 
     expect(aboutZh).toContain('將近 100 小時');
     expect(homeContent.zh.about.lines.join('')).toContain('將近 100 小時');
+    expect(collectStrings(foundingContent.zh.whyMe).join('')).toContain('將近 100 小時');
+    expect(collectStrings(foundingContent.zh.whyMe).join('')).toContain('每週約 20 小時');
+  });
+
+  // Why-me makes claims about KL: no guarantees, superlatives, or leave details (gate G3).
+  it('keeps the Founding why-me section free of guarantees, superlatives, and leave details', () => {
+    const banned =
+      /保證|名師|唯一|第一|最好|育嬰|留職|guarantee|\bbest\b|\bonly\b|number one|parental leave/i;
+
+    for (const locale of LOCALES) {
+      expect(
+        collectStrings(foundingContent[locale].whyMe).filter((text) => banned.test(text)),
+      ).toEqual([]);
+    }
+  });
+
+  it('localizes the site description', () => {
+    expect(siteContent.zh.description).toContain('老爸三刀流');
+    expect(siteContent.en.description).not.toMatch(/[\u4e00-\u9fff]/);
   });
 });

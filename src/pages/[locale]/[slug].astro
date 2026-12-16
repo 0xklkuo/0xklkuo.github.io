@@ -61,7 +61,7 @@ const readingTime =
   typeof remarkPluginFrontmatter?.readingTime === 'number'
     ? remarkPluginFrontmatter.readingTime
     : undefined;
-const pageDescription = post.description || site.description;
+const pageDescription = post.description || siteContent[locale].description;
 ---
 
 <SiteLayout

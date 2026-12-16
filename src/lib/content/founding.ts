@@ -10,6 +10,11 @@ export type StandbyOffer = {
   note?: string;
 };
 
+export type WhyMePoint = {
+  title: string;
+  body: string[];
+};
+
 export type FoundingContent = {
   meta: {
     title: string;
@@ -19,6 +24,13 @@ export type FoundingContent = {
     title: string;
     subtitle: string;
     body: string;
+  };
+  whyMe: {
+    tagline: string;
+    title: string;
+    points: WhyMePoint[];
+    closing: string[];
+    aboutAction: string;
   };
   intentutorapcs: {
     tagline: string;
@@ -59,6 +71,30 @@ export const foundingContent: Record<Locale, FoundingContent> = {
       title: '創始玩家招募中',
       subtitle: '給爆忙的專業人士與父母：先免費玩一次，再決定要不要一起玩。',
       body: '2027 年 2 月前，我不收任何費用。你用一次免費體驗，換一份誠實的回饋。',
+    },
+    whyMe: {
+      tagline: '老爸三刀流 🥷 自我 × 家庭 × 事業',
+      title: '為什麼找我？',
+      points: [
+        {
+          title: '🛠️ 跨域實戰：自己做，也教人',
+          body: [
+            '陽明交大醫工畢業，在健康科技產業 7 年，當過 PM、BD 和 SWE。',
+            '做過 4 年程式課程學習教練與教案開發者，帶過 200 多場讀書會小組討論。',
+          ],
+        },
+        {
+          title: '🏗️ 你拿到的，是我自己每天在用的系統',
+          body: [
+            '大學畢業後的頭五年，我一週工作將近 100 小時；後來重整人生、和 AI 深度協作，把工時降到每週約 20 小時。',
+          ],
+        },
+      ],
+      closing: [
+        '現在把自己踩過的坑，做成給同樣忙的人的解方。',
+        '我不是大師，只是還在場上和你並肩作戰的隊友。',
+      ],
+      aboutAction: '我的故事',
     },
     intentutorapcs: {
       tagline: '🚀 孩子升學',
@@ -142,6 +178,30 @@ export const foundingContent: Record<Locale, FoundingContent> = {
       subtitle:
         'For busy professionals and parents: play once for free, then decide whether to keep playing together.',
       body: 'Until February 2027, I charge nothing. You get one free session; I get your honest feedback. Sessions run on Taipei time.',
+    },
+    whyMe: {
+      tagline: 'A dad with three swords 🥷 self × family × business',
+      title: 'Why me?',
+      points: [
+        {
+          title: '🛠️ Hands-on across fields: I do it, and I teach it',
+          body: [
+            'Biomedical Engineering graduate of National Yang Ming Chiao Tung University. 7 years in health tech as a PM, BD, and SWE.',
+            '4 years as a learning coach and curriculum developer for coding courses, and 200+ small-group reading-club discussions led.',
+          ],
+        },
+        {
+          title: '🏗️ What you get is the system I use every day',
+          body: [
+            'In my first five years out of college, I worked nearly 100 hours a week. Then I reset my life and worked deeply with AI, bringing my work week down to about 20 hours.',
+          ],
+        },
+      ],
+      closing: [
+        'Now I turn the pitfalls I’ve hit into solutions for people just as busy.',
+        'I’m not a guru. Just a teammate who’s still in the game, playing alongside you.',
+      ],
+      aboutAction: 'My story',
     },
     intentutorapcs: {
       tagline: '🚀 For your teen',

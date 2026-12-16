@@ -1,12 +1,13 @@
 ---
+import type { HTMLAttributes } from 'astro/types';
+
 import Icon from './Icon.astro';
 
-interface Props {
+interface Props extends HTMLAttributes<'a'> {
   href: string;
-  class?: string;
 }
 
-const { href, class: className } = Astro.props;
+const { href, class: className, ...attrs } = Astro.props;
 ---
 
 <a
@@ -16,6 +17,7 @@ const { href, class: className } = Astro.props;
     className,
   ]}
   data-astro-prefetch
+  {...attrs}
 >
   <slot />
   <Icon name="arrow-right" class="size-4" />
