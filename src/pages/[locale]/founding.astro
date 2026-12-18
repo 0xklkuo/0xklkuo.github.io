@@ -50,7 +50,7 @@ const content = foundingContent[locale];
 
   <Section id="why-me">
     <Headline tagline={content.whyMe.tagline} title={content.whyMe.title} />
-    <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+    <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
       {
         content.whyMe.points.map((point) => (
           <Card title={point.title}>
@@ -85,6 +85,9 @@ const content = foundingContent[locale];
     tone="soft"
   >
     <Fragment slot="content">
+      <ul class="list-disc space-y-1 pl-6">
+        {content.intentutorapcs.pains.map((pain) => <li>{pain}</li>)}
+      </ul>
       {content.intentutorapcs.strategy.map((paragraph) => <p>{paragraph}</p>)}
       <div
         class="rounded-[1.75rem] border border-(--border-muted) bg-(--color-page) p-6 text-base leading-7 sm:p-8"
@@ -100,6 +103,7 @@ const content = foundingContent[locale];
         placement={getFoundingOfferPlacement('intentutorapcs')}
         offer="intentutorapcs"
       />
+      <p class="w-full text-base leading-7">{content.intentutorapcs.nextStep}</p>
       <p class="w-full text-sm leading-6 text-(--color-muted)">
         {content.intentutorapcs.disclaimer}
       </p>
@@ -109,8 +113,9 @@ const content = foundingContent[locale];
   <Cards id="adults" tagline={content.adults.tagline} title={content.adults.title}>
     {
       content.adults.offers.map((offer) => (
-        <Card id={offer.offer} tagline={offer.category} title={offer.name}>
+        <Card id={offer.offer} tagline={offer.name} title={offer.category}>
           <Fragment slot="content">
+            <p class="font-semibold text-(--color-heading)">{offer.headline}</p>
             {offer.description.map((paragraph) => (
               <p>{paragraph}</p>
             ))}
@@ -131,6 +136,15 @@ const content = foundingContent[locale];
       ))
     }
   </Cards>
+
+  <Content id="start-steps" title={content.start.title}>
+    <Fragment slot="content">
+      <ol class="list-decimal space-y-2 pl-6">
+        {content.start.steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <p class="text-base leading-7 text-(--color-muted)">{content.start.note}</p>
+    </Fragment>
+  </Content>
 
   <Content id="exchange" title={content.exchange.title} tone="soft">
     <Fragment slot="content">

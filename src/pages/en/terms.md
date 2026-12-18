@@ -6,7 +6,7 @@ description: Plain-language terms for using the public pages, content, founding 
 subtitle: Simple terms for browsing, sharing, and referencing this site, and for booking a founding free session.
 ---
 
-_Last updated: December 16, 2026_
+_Last updated: December 19, 2026_
 
 ## Acceptance
 
@@ -14,7 +14,7 @@ By accessing this site, you agree to these terms. If you do not agree, please do
 
 ## Scope and Dedicated Terms for Paid Services
 
-These Terms of Use apply to browsing `klkuo.guru`, using its free public content, and the chats and founding free sessions booked through this site.
+These Terms of Use apply to browsing `klkuo.guru`, using its free public content, and the fit checks (forms or chats) and founding free sessions arranged through this site.
 
 Paid online tutoring, advisory, mastermind, and 1-on-1 coaching services (including **IntenT²utor**, **GenesiS²kills**, **Life Cogamer**, **GatheR²ead**, and related audit sessions) are governed by their own **dedicated service terms pages or written agreements** provided before payment.
 
@@ -22,7 +22,7 @@ Paid online tutoring, advisory, mastermind, and 1-on-1 coaching services (includ
 
 **Until February 2027**, the services on this site are offered only as founding free sessions. I charge no fees or deposits.
 
-- **Booking and fit:** You can book one 20-minute online chat through Cal.com. The chat only decides which free session fits you; if none does, I’ll tell you plainly. Seats are limited, and whether a free session is offered is at my discretion.
+- **Fit check and invitation:** Every free session starts with a fit check. You can answer a few short questions through a Formbricks form and I’ll reply by email, book one 20-minute online chat, or answer the same questions in a social-media message. The fit check only decides which free session fits you; if none does, I’ll tell you plainly. Free sessions are booked by invitation only; seats are limited, and whether a free session is offered is at my discretion.
 - **The exchange:** After the session, please give me honest feedback, good or bad.
 - **Quotes and withdrawal:** You may agree in advance that I can quote your feedback on the site or social media, named or anonymous as you choose, labeled “Founding free session.” I’ll show you the exact words before quoting. You can ask me to withdraw a quote at any time, and I’ll remove it within 7 days.
 - **Minors:** Students are always anonymous; a parent gives consent and joins the session.
@@ -56,7 +56,7 @@ This site and its public content are provided on an “as is” basis and do not
 
 ## Third-Party Services
 
-This site links to or integrates with third-party platforms including Cal.com, Google Calendar, Google Meet, Notion, GitHub Pages, Umami, and social platforms (Threads, Facebook, LinkedIn, X, and GitHub); LINE is used strictly for customer support for people who have booked a session or paid. Except as stated in a dedicated paid service agreement, I am not responsible for third-party platforms' content, availability, or policies.
+This site links to or integrates with third-party platforms including Cal.com, Formbricks, Google Calendar, Google Meet, Notion, GitHub Pages, Umami, and social platforms (Threads, Facebook, LinkedIn, X, and GitHub); LINE is used strictly for customer support for people who have booked a session or paid. Except as stated in a dedicated paid service agreement, I am not responsible for third-party platforms' content, availability, or policies.
 
 ## Governing Law, Updates, and Contact
 

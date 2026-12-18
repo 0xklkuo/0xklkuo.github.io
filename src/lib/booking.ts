@@ -1,10 +1,22 @@
 import type { Locale } from './i18n';
 
-export const BOOKING_URL = 'https://cal.com/klkuo/fit-call';
+// Fit check before every free session (decisions Q135 and Q142, 2026-12-19):
+// 1. Entry: every site button opens one Formbricks link survey (the fit check).
+// 2. Fit check: the survey branches on the offer question (APCS questions or the shared ones),
+//    then asks "reply by email" (ending message) or "talk" (an embedded Cal.com fit-call scheduler).
+// 3. Invitation: free-session events are hidden in Cal.com and shared only after KL confirms a fit.
+//    The site never links to a free session.
+//
+// Paste the survey's public link from Formbricks (Share → copy link).
+// The placeholder guard test fails until it is real, so nothing ships half-set.
+export const FIT_CHECK_FORM_URL = 'https://app.formbricks.com/s/cmxtlk3qm08d301wenl713nq8';
+
+// The call option inside the fit check. Older posts link here directly.
+export const FIT_CALL_URL = 'https://cal.com/klkuo/fit-call';
 export const FIT_CALL_MINUTES = 20;
 
-// Must match the Cal.com booking question identifier and its option labels exactly,
-// or Cal.com silently ignores the prefill.
+// Must match the offer question's code in Formbricks and its option labels exactly,
+// or Formbricks ignores the prefill and the visitor picks the offer themselves.
 export const BOOKING_OFFER_QUESTION_ID = 'offer';
 
 export const BOOKING_OFFERS = [
@@ -61,10 +73,11 @@ export const BOOKING_PLACEMENTS = [
 export type BookingPlacement = (typeof BOOKING_PLACEMENTS)[number];
 
 export const bookingLabels: Record<Locale, { label: string; newTabHint: string }> = {
-  en: { label: 'Book a chat', newTabHint: '(opens Cal.com in a new tab)' },
-  zh: { label: '預約聊聊', newTabHint: '（在新分頁開啟 Cal.com）' },
+  en: { label: 'Let’s chat', newTabHint: '(opens Cal.com in a new tab)' },
+  zh: { label: '聊聊看', newTabHint: '（在新分頁開啟 Cal.com）' },
 };
 
+// Event names keep the original book-call- prefix so Umami history stays comparable.
 export function getBookingEventName(placement: BookingPlacement): string {
   return `book-call-${placement}`;
 }
@@ -74,10 +87,12 @@ export function getFoundingOfferPlacement(offer: FoundingOffer): BookingPlacemen
 }
 
 export function getBookingHref(placement: BookingPlacement, offer?: BookingOffer): string {
-  const url = new URL(BOOKING_URL);
+  const url = new URL(FIT_CHECK_FORM_URL);
 
   if (offer) {
     url.searchParams.set(BOOKING_OFFER_QUESTION_ID, bookingOfferOptionLabels[offer]);
+    // Formbricks skips a question already answered through the link.
+    url.searchParams.set('skipPrefilled', 'true');
   }
 
   url.searchParams.set('utm_source', 'klkuo.guru');

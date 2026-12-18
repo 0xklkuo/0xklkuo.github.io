@@ -38,7 +38,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         '🚀 孩子升學：APCS 衝刺。免費 30 分鐘診斷，幫你選對題本、語言，寫下三個月練習路線。',
         '☄️ 大人進化：AI 轉型顧問 × 能量管理教練 × 讀書私董會，各有一次免費體驗。',
       ],
-      note: '2027 年 2 月前，不收任何費用。',
+      note: '2027 年 2 月前，不收任何費用。先回答幾個問題，看看彼此適不適合。',
       action: '看創始方案',
     },
     about: {
@@ -67,7 +67,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         '🚀 For your teen: APCS prep. A free 30-minute diagnosis to pick the right level book and language, plus a written three-month practice route.',
         '☄️ For you: AI transformation advisory × energy management coaching × book mastermind, each with one free session.',
       ],
-      note: 'No fees of any kind before February 2027.',
+      note: 'No fees of any kind before February 2027. First, answer a few questions to see whether we’re a fit.',
       action: 'See the founding offers',
     },
     about: {

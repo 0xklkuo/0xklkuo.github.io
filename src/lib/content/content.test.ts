@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { FIT_CALL_MINUTES, FOUNDING_OFFERS, offerLabels } from '../booking';
+import { FIT_CALL_MINUTES, FOUNDING_OFFERS, bookingLabels, offerLabels } from '../booking';
 import { LOCALES } from '../i18n';
 import { siteContent } from '../site-content';
 import { APCS_DISCLAIMER_ZH, foundingContent } from './founding';
@@ -111,9 +111,11 @@ describe('public copy guardrails', () => {
     const shape = (locale: (typeof LOCALES)[number]) => ({
       homeFoundingLines: homeContent[locale].founding.lines.length,
       homeAboutLines: homeContent[locale].about.lines.length,
+      apcsPains: foundingContent[locale].intentutorapcs.pains.length,
       apcsStrategy: foundingContent[locale].intentutorapcs.strategy.length,
       apcsSessionItems: foundingContent[locale].intentutorapcs.sessionItems.length,
       apcsDetails: foundingContent[locale].intentutorapcs.details.length,
+      startSteps: foundingContent[locale].start.steps.length,
       exchangeItems: foundingContent[locale].exchange.items.length,
       whyMePoints: foundingContent[locale].whyMe.points.map((point) => point.body.length),
       whyMeClosing: foundingContent[locale].whyMe.closing.length,
@@ -125,7 +127,23 @@ describe('public copy guardrails', () => {
   it('states the fit-call length from the booking config', () => {
     for (const locale of LOCALES) {
       expect(foundingContent[locale].closing.body).toContain(String(FIT_CALL_MINUTES));
+      expect(foundingContent[locale].intentutorapcs.nextStep).toContain(String(FIT_CALL_MINUTES));
+      expect(foundingContent[locale].start.steps.join('')).toContain(String(FIT_CALL_MINUTES));
     }
+  });
+
+  // Fit check before every free session (2026-12-19): the page says so, by form, chat, or message.
+  it('explains the fit check before any free session in every locale', () => {
+    for (const locale of LOCALES) {
+      const steps = foundingContent[locale].start.steps.join('');
+
+      expect(steps).toContain(bookingLabels[locale].label);
+      expect(foundingContent[locale].start.note).toMatch(/Threads/);
+    }
+
+    expect(foundingContent.zh.hero.body).toContain('適不適合');
+    expect(foundingContent.zh.intentutorapcs.nextStep).toContain('3 分鐘');
+    expect(foundingContent.zh.start.steps.join('')).toContain('48 小時');
   });
 
   it('keeps the Home work-hours claim consistent with the About page', () => {
@@ -135,6 +153,33 @@ describe('public copy guardrails', () => {
     expect(homeContent.zh.about.lines.join('')).toContain('將近 100 小時');
     expect(collectStrings(foundingContent.zh.whyMe).join('')).toContain('將近 100 小時');
     expect(collectStrings(foundingContent.zh.whyMe).join('')).toContain('每週約 20 小時');
+  });
+
+  // Offer headlines follow the legacy pattern: who leads | what you get (decision Q143).
+  it('keeps each offer headline on its legacy hook', () => {
+    expect(foundingContent.zh.intentutorapcs.title).toContain('工程師帶你升學');
+
+    const hooks: Record<string, string> = {
+      gatheread: '各路強者助你破局',
+      lifecogamer: '斜槓老爸帶練升級',
+      genesiskills: '產品人陪你設計',
+    };
+
+    for (const offer of foundingContent.zh.adults.offers) {
+      expect(offer.headline).toContain(hooks[offer.offer]);
+    }
+
+    for (const offer of foundingContent.en.adults.offers) {
+      expect(offer.headline.trim()).not.toBe('');
+    }
+  });
+
+  // KL's wording (Q144): why he registered, never a bare "I registered for 3/14".
+  it('explains why KL registered for APCS', () => {
+    const zh = collectStrings(foundingContent.zh).join('');
+
+    expect(zh).toContain('研究 APCS 時發現誰都能報名，所以我也報了，先幫學生把坑踩過一遍');
+    expect(zh).not.toMatch(/我自己也報了|我也報了 3\/14/);
   });
 
   // Why-me makes claims about KL: no guarantees, superlatives, or leave details (gate G3).

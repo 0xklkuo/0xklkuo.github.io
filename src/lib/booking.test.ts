@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   BOOKING_OFFERS,
   BOOKING_PLACEMENTS,
-  BOOKING_URL,
   FIT_CALL_MINUTES,
+  FIT_CHECK_FORM_URL,
   FOUNDING_OFFERS,
   bookingLabels,
   bookingOfferOptionLabels,
@@ -15,6 +15,11 @@ import {
 } from './booking';
 import { LOCALES } from './i18n';
 
+const pathOf = (href: string) => {
+  const url = new URL(href);
+  return `${url.origin}${url.pathname}`;
+};
+
 describe('booking helpers', () => {
   it('gives every placement a unique Umami event name within the 50-character limit', () => {
     const names = BOOKING_PLACEMENTS.map(getBookingEventName);
@@ -23,7 +28,7 @@ describe('booking helpers', () => {
     expect(names.every((name) => name.startsWith('book-call-') && name.length <= 50)).toBe(true);
   });
 
-  it('uses the canonical offer option labels for Cal.com', () => {
+  it('uses the canonical offer option labels for the fit-check survey', () => {
     expect(bookingOfferOptionLabels).toEqual({
       intentutorapcs: 'APCS 衝刺',
       intentutorepo: '學習歷程陪跑',
@@ -54,22 +59,40 @@ describe('booking helpers', () => {
     expect(BOOKING_PLACEMENTS).not.toContain('founding-intentutorepo');
   });
 
-  it('links to the Cal.com fit call with placement attribution', () => {
+  it('sends every button to the one Formbricks fit check, never to a free session', () => {
+    const hrefs = [
+      ...BOOKING_PLACEMENTS.map((placement) => getBookingHref(placement)),
+      ...FOUNDING_OFFERS.map((offer) => getBookingHref(getFoundingOfferPlacement(offer), offer)),
+    ];
+
+    for (const href of hrefs) {
+      expect(pathOf(href)).toBe(pathOf(FIT_CHECK_FORM_URL));
+    }
+  });
+
+  it('adds placement attribution and no offer on general buttons', () => {
     const url = new URL(getBookingHref('header'));
 
-    expect(`${url.origin}${url.pathname}`).toBe(BOOKING_URL);
     expect(url.searchParams.get('utm_source')).toBe('klkuo.guru');
     expect(url.searchParams.get('utm_content')).toBe('header');
     expect(url.searchParams.has('offer')).toBe(false);
+    expect(url.searchParams.has('skipPrefilled')).toBe(false);
   });
 
-  it('prefills the offer question with the exact Cal.com option label', () => {
+  it('prefills and skips the offer question with the exact Formbricks option label', () => {
     for (const offer of FOUNDING_OFFERS) {
       const url = new URL(getBookingHref(getFoundingOfferPlacement(offer), offer));
 
       expect(url.searchParams.get('offer')).toBe(bookingOfferOptionLabels[offer]);
+      expect(url.searchParams.get('skipPrefilled')).toBe('true');
       expect(url.searchParams.get('utm_content')).toBe(`founding-${offer}`);
     }
+  });
+
+  // Guard: fails until KL pastes the real Formbricks survey link (setup checklist).
+  it('has a real Formbricks fit-check link, not a placeholder', () => {
+    expect(FIT_CHECK_FORM_URL).toMatch(/^https:\/\/app\.formbricks\.com\/s\//);
+    expect(FIT_CHECK_FORM_URL).not.toMatch(/REPLACE/);
   });
 
   it('keeps the fit call at 20 minutes and labels the button in every locale', () => {
@@ -80,6 +103,6 @@ describe('booking helpers', () => {
       expect(bookingLabels[locale].newTabHint.trim()).not.toBe('');
     }
 
-    expect(bookingLabels.zh.label).toBe('預約聊聊');
+    expect(bookingLabels.zh.label).toBe('聊聊看');
   });
 });
