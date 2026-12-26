@@ -73,8 +73,8 @@ export const BOOKING_PLACEMENTS = [
 export type BookingPlacement = (typeof BOOKING_PLACEMENTS)[number];
 
 export const bookingLabels: Record<Locale, { label: string; newTabHint: string }> = {
-  en: { label: 'Let’s chat', newTabHint: '(opens Cal.com in a new tab)' },
-  zh: { label: '聊聊看', newTabHint: '（在新分頁開啟 Cal.com）' },
+  en: { label: 'Let’s chat', newTabHint: '(opens the fit-check form in a new tab)' },
+  zh: { label: '聊聊看', newTabHint: '（在新分頁開啟適配表單）' },
 };
 
 // Event names keep the original book-call- prefix so Umami history stays comparable.

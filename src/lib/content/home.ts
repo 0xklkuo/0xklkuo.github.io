@@ -35,7 +35,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     founding: {
       title: '創始玩家招募中',
       lines: [
-        '🚀 孩子升學：APCS 衝刺。免費 30 分鐘診斷，幫你選對題本、語言，寫下三個月練習路線。',
+        '🚀 孩子升學：APCS 衝刺 × 學習歷程陪跑。免費 30 分鐘 APCS 診斷，看孩子卡在哪，寫下三個月練習路線。',
         '☄️ 大人進化：AI 轉型顧問 × 能量管理教練 × 讀書私董會，各有一次免費體驗。',
       ],
       note: '2027 年 2 月前，不收任何費用。先回答幾個問題，看看彼此適不適合。',
@@ -64,7 +64,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     founding: {
       title: 'Founding players wanted',
       lines: [
-        '🚀 For your teen: APCS prep. A free 30-minute diagnosis to pick the right level book and language, plus a written three-month practice route.',
+        '🚀 For your teen: APCS prep × learning portfolio coaching. A free 30-minute APCS diagnosis to see where your teen gets stuck, plus a written three-month practice route.',
         '☄️ For you: AI transformation advisory × energy management coaching × book mastermind, each with one free session.',
       ],
       note: 'No fees of any kind before February 2027. First, answer a few questions to see whether we’re a fit.',

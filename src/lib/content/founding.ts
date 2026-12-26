@@ -1,4 +1,10 @@
-import { FIT_CALL_MINUTES, bookingLabels, offerLabels, type FoundingOffer } from '../booking';
+import {
+  FIT_CALL_MINUTES,
+  bookingLabels,
+  bookingOfferOptionLabels,
+  offerLabels,
+  type FoundingOffer,
+} from '../booking';
 import type { Locale } from '../i18n';
 
 export type StandbyOffer = {
@@ -87,7 +93,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         {
           title: '🚀 工程師：先替你踩坑',
           body: [
-            '陽明交大醫工畢業，在健康科技產業 7 年，當過 PM、BD 和 SWE；也做過 4 年程式課程學習教練與教案開發者。',
+            '陽明交大醫工畢業，在健康科技產業 7 年，當過 PM、BD 和產品工程師，AI 用很兇；也做過 4 年程式課程學習教練與教案開發者。',
             '研究 APCS 時發現誰都能報名，所以我也報了，先幫學生把坑踩過一遍。從工作現場往回看，該練的練到位，用不到的就不花時間。',
           ],
         },
@@ -203,7 +209,12 @@ export const foundingContent: Record<Locale, FoundingContent> = {
     },
     closing: {
       title: '不確定哪一個適合你？',
-      body: '回答幾個問題，或約一次 ' + FIT_CALL_MINUTES + ' 分鐘的聊聊，我們一起看。',
+      body:
+        '回答幾個問題，或約一次 ' +
+        FIT_CALL_MINUTES +
+        ' 分鐘的聊聊，我們一起看。對學習歷程 AI 協作專案有興趣？表單第一題選「' +
+        offerLabels.zh.intentutorepo +
+        '」就好。',
     },
   },
   en: {
@@ -225,7 +236,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         {
           title: '🚀 The engineer: I hit the pitfalls for you first',
           body: [
-            'Biomedical Engineering graduate of National Yang Ming Chiao Tung University. 7 years in health tech as a PM, BD, and SWE, and 4 years as a learning coach and curriculum developer for coding courses.',
+            'Biomedical Engineering graduate of National Yang Ming Chiao Tung University. A heavy AI user with 7 years in health tech as a PM, BD, and product engineer, and 4 years as a learning coach and curriculum developer for coding courses.',
             'While researching APCS, I found that anyone can register, so I registered too, to walk the pitfalls first for my students. Looking back from the workplace, we train what matters and skip what doesn’t.',
           ],
         },
@@ -354,7 +365,11 @@ export const foundingContent: Record<Locale, FoundingContent> = {
       body:
         'Answer a few questions or book a ' +
         FIT_CALL_MINUTES +
-        '-minute chat, and we’ll figure it out together.',
+        '-minute chat, and we’ll figure it out together. Interested in an AI-assisted project for your teen’s learning portfolio? Pick “' +
+        bookingOfferOptionLabels.intentutorepo +
+        '” (' +
+        offerLabels.en.intentutorepo +
+        ') in the first question.',
     },
   },
 };
