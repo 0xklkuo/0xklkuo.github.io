@@ -131,7 +131,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         'APCS 實作不是挑越難越好。選你能穩定拿到 150 分以上的最高題本，用最少的時間拿到最適合的級分。',
         '高中課業、加學習歷程已經夠忙，省下的時間，留給更有價值的事。',
       ],
-      sessionTitle: '免費 30 分鐘 APCS 診斷（線上，孩子和家長一起）：',
+      sessionTitle: '免費 50 分鐘 APCS 診斷（線上，孩子和家長一起）：',
       sessionItems: [
         '先做幾題短短的程式閱讀小測（我自己出的題），看孩子卡在哪',
         '選場次與題本',
@@ -162,7 +162,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
           description: [
             '給公司正在導入 AI 的團隊主管。工具、流程一直在換，卻不知如何應用在你們的場景。',
           ],
-          session: '90 分鐘，和一位團隊主管一起，設計一個能讓 AI 落地的方案。不需要任何機密資料。',
+          session: '50 分鐘，和一位團隊主管一起，設計一個能讓 AI 落地的方案。不需要任何機密資料。',
         },
         {
           offer: 'lifecogamer',
@@ -278,7 +278,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         'Harder isn’t better on the APCS implementation exam. Pick the highest level book you can reliably score 150+ on, and reach the best-fit level in the least time.',
         'High school coursework plus the learning portfolio is busy enough. Spend the time you save on what matters more.',
       ],
-      sessionTitle: 'Free 30-minute APCS diagnosis (online, student and parent together):',
+      sessionTitle: 'Free 50-minute APCS diagnosis (online, student and parent together):',
       sessionItems: [
         'A few short code-reading tasks (written by me) to see where your teen gets stuck',
         'Pick the exam date and level book',
@@ -312,7 +312,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
             'For team leads whose companies are adopting AI. Tools and workflows keep changing, but it’s unclear how to apply them to your situation.',
           ],
           session:
-            '90 minutes with one team lead, designing a plan that makes AI land in your work. No confidential data needed.',
+            '50 minutes with one team lead, designing a plan that makes AI land in your work. No confidential data needed.',
         },
         {
           offer: 'lifecogamer',

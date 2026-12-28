@@ -6,7 +6,7 @@ description: How klkuo.guru and related services handle technical data, traffic 
 subtitle: A plain-language summary of how this site, fit checks (forms or chats), and founding free sessions handle privacy and personal data.
 ---
 
-_Last updated: December 19, 2026_
+_Last updated: December 28, 2026_
 
 ## Overview
 
@@ -26,7 +26,7 @@ The site stores your theme preference in browser local storage so light and dark
 
 ## Fit Checks and Founding Free Sessions
 
-- **What a fit check collects:** When you fill in the Formbricks form or book through Cal.com, I receive your name, email address, the offer you want to discuss, and your short description of where you’re stuck (for APCS, also your teen’s grade, target exam date, and rough weekly practice time; your teen’s name is not needed). Please don’t include health information or company secrets. Formbricks also records technical details of the visit automatically (such as browser, operating system, device type, page URL, and source tags); I use them only to see where the form was opened.
+- **What a fit check collects:** When you fill in the Formbricks form or book through Cal.com, I receive your name, email address, the offer you want to discuss, and your short description of where you’re stuck (for APCS, also your teen’s grade; your teen’s name is not needed). Please don’t include health information or company secrets. Formbricks also records technical details of the visit automatically (such as browser, operating system, device type, page URL, and source tags); I use them only to see where the form was opened.
 - **Why:** This data is used only to reply to you, schedule the chat, decide which free session fits you, and follow up with you.
 - **No recording:** Chats and free sessions run online on Google Meet and are never recorded on video or audio.
 - **Feedback and quotes:** Your feedback after a session and your quote consent (named or anonymous, labeled “Founding free session”) are recorded. I’ll show you the exact words before quoting. You can ask me to withdraw a quote at any time, and I’ll remove the public quote within 7 days.
