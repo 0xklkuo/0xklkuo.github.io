@@ -84,7 +84,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
     hero: {
       title: '創始玩家招募中',
       subtitle: '給爆忙的專業人士與父母：讓內行人帶路，走一條省力的近路。',
-      body: '2027 年 2 月前，我不收任何費用。先花 3 分鐘看看彼此適不適合；適合的話，你用一次免費體驗，換一份誠實的回饋。',
+      body: '2027 年 2 月前，我不收任何費用。先花 2 分鐘看看彼此適不適合；適合的話，你用一次免費體驗，換一份誠實的回饋。',
     },
     whyMe: {
       tagline: '老爸三刀流 🥷 自我 × 家庭 × 事業',
@@ -144,7 +144,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         '3/14 那場考完，我會公開我選的題本和結果（考題內容一律不分享）。',
       ],
       nextStep:
-        '先花 3 分鐘回答幾個問題，或約 ' +
+        '先花 2 分鐘回答幾個問題，或約 ' +
         FIT_CALL_MINUTES +
         ' 分鐘聊聊；適合的話，我會寄診斷的預約連結給你。',
       disclaimer: APCS_DISCLAIMER_ZH,
@@ -190,7 +190,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
     start: {
       title: '怎麼開始：先看看彼此適不適合',
       steps: [
-        '點「' + bookingLabels.zh.label + '」，花 3 分鐘回答幾個問題。',
+        '點「' + bookingLabels.zh.label + '」，花 2 分鐘回答幾個問題。',
         '選你習慣的方式：打字就好，我在 48 小時內寄信回覆；或約 ' +
           FIT_CALL_MINUTES +
           ' 分鐘線上聊聊。',
@@ -227,7 +227,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
       title: 'Founding players wanted',
       subtitle:
         'For busy professionals and parents: let someone who knows the terrain lead you down the shortcut.',
-      body: 'Until February 2027, I charge nothing. First, take 3 minutes to see whether we’re a fit; if we are, you get one free session in exchange for honest feedback. Sessions run on Taipei time.',
+      body: 'Until February 2027, I charge nothing. First, take 2 minutes to see whether we’re a fit; if we are, you get one free session in exchange for honest feedback. Sessions run on Taipei time.',
     },
     whyMe: {
       tagline: 'A dad with three swords 🥷 self × family × business',
@@ -291,7 +291,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
         'After the March 14 exam, I’ll share which level book I chose and my result (never the exam content).',
       ],
       nextStep:
-        'Take 3 minutes to answer a few questions, or book a ' +
+        'Take 2 minutes to answer a few questions, or book a ' +
         FIT_CALL_MINUTES +
         '-minute chat. If it’s a fit, I’ll email you a link to book the diagnosis.',
       disclaimer:
@@ -343,7 +343,7 @@ export const foundingContent: Record<Locale, FoundingContent> = {
     start: {
       title: 'How to start: first, see if we’re a fit',
       steps: [
-        'Click “' + bookingLabels.en.label + '” and take 3 minutes to answer a few questions.',
+        'Click “' + bookingLabels.en.label + '” and take 2 minutes to answer a few questions.',
         'Pick what suits you: type your answers and I’ll reply by email within 48 hours, or book a ' +
           FIT_CALL_MINUTES +
           '-minute online chat.',

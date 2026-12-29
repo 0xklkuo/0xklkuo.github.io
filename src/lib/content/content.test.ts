@@ -142,7 +142,7 @@ describe('public copy guardrails', () => {
     }
 
     expect(foundingContent.zh.hero.body).toContain('適不適合');
-    expect(foundingContent.zh.intentutorapcs.nextStep).toContain('3 分鐘');
+    expect(foundingContent.zh.intentutorapcs.nextStep).toContain('2 分鐘');
     expect(foundingContent.zh.start.steps.join('')).toContain('48 小時');
   });
 
