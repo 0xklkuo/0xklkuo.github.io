@@ -2,7 +2,7 @@ import type { Locale } from './i18n';
 
 // Fit check before every free session (decisions Q135 and Q142, 2026-12-19):
 // 1. Entry: every site button opens one Formbricks link survey (the fit check).
-// 2. Fit check: the survey branches on the offer question (APCS questions or the shared ones),
+// 2. Fit check: the survey asks every offer the same questions (decision Q176, 2026-12-29),
 //    then asks "reply by email" (ending message) or "talk" (an embedded Cal.com fit-call scheduler).
 // 3. Invitation: free-session events are hidden in Cal.com and shared only after KL confirms a fit.
 //    The site never links to a free session.
