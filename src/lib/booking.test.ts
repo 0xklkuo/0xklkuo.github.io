@@ -5,7 +5,6 @@ import {
   BOOKING_PLACEMENTS,
   FIT_CALL_MINUTES,
   FIT_CHECK_FORM_URL,
-  FOUNDING_OFFERS,
   bookingLabels,
   bookingOfferOptionLabels,
   getBookingEventName,
@@ -50,19 +49,17 @@ describe('booking helpers', () => {
     }
   });
 
-  it('gives each Founding offer its own placement and keeps 學習歷程陪跑 reserved', () => {
-    for (const offer of FOUNDING_OFFERS) {
-      expect(BOOKING_PLACEMENTS).toContain(getFoundingOfferPlacement(offer));
-    }
-
-    expect(FOUNDING_OFFERS).not.toContain('intentutorepo');
-    expect(BOOKING_PLACEMENTS).not.toContain('founding-intentutorepo');
+  it('gives APCS, 學習歷程陪跑, and the other offers their Founding placements', () => {
+    expect(BOOKING_PLACEMENTS).toContain(getFoundingOfferPlacement('intentutorapcs'));
+    expect(BOOKING_PLACEMENTS).toContain('founding-intentutorepo');
+    expect(BOOKING_PLACEMENTS).toContain('founding-adults');
   });
 
   it('sends every button to the one Formbricks fit check, never to a free session', () => {
     const hrefs = [
       ...BOOKING_PLACEMENTS.map((placement) => getBookingHref(placement)),
-      ...FOUNDING_OFFERS.map((offer) => getBookingHref(getFoundingOfferPlacement(offer), offer)),
+      getBookingHref('founding-intentutorapcs', 'intentutorapcs'),
+      getBookingHref('founding-intentutorepo', 'intentutorepo'),
     ];
 
     for (const href of hrefs) {
@@ -80,8 +77,8 @@ describe('booking helpers', () => {
   });
 
   it('prefills and skips the offer question with the exact Formbricks option label', () => {
-    for (const offer of FOUNDING_OFFERS) {
-      const url = new URL(getBookingHref(getFoundingOfferPlacement(offer), offer));
+    for (const offer of ['intentutorapcs', 'intentutorepo'] as const) {
+      const url = new URL(getBookingHref(`founding-${offer}`, offer));
 
       expect(url.searchParams.get('offer')).toBe(bookingOfferOptionLabels[offer]);
       expect(url.searchParams.get('skipPrefilled')).toBe('true');

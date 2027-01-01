@@ -48,6 +48,7 @@ const content = homeContent[locale];
     <Fragment slot="content">
       {content.founding.lines.map((line) => <p>{line}</p>)}
       <p class="font-semibold text-(--color-heading)">{content.founding.note}</p>
+      <p class="text-sm leading-6 text-(--color-muted)">{content.founding.disclaimer}</p>
     </Fragment>
     <Fragment slot="actions">
       <LinkButton href={getLocalizedPath(locale, 'founding')}>{content.founding.action}</LinkButton>

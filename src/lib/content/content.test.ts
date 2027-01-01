@@ -74,23 +74,14 @@ describe('public copy guardrails', () => {
       );
 
       for (const offer of foundingContent[locale].adults.offers) {
-        expect(offer.category).toBe(offerLabels[locale][offer.offer]);
+        expect(offer.line).toContain(offerLabels[locale][offer.offer]);
       }
     }
   });
 
   it('keeps the Life Cogamer non-medical notice in every locale', () => {
-    for (const locale of LOCALES) {
-      const lifeCogamer = foundingContent[locale].adults.offers.find(
-        (offer) => offer.offer === 'lifecogamer',
-      );
-
-      expect(lifeCogamer?.note).toBeTruthy();
-    }
-
-    expect(foundingContent.zh.adults.offers.find((o) => o.offer === 'lifecogamer')?.note).toContain(
-      '不提供醫療建議',
-    );
+    expect(foundingContent.zh.adults.note).toContain('不提供醫療建議');
+    expect(foundingContent.en.adults.note).toMatch(/does not provide medical advice/);
   });
 
   it('lists the three standby offers in the same order in every locale', () => {
@@ -118,7 +109,11 @@ describe('public copy guardrails', () => {
       startSteps: foundingContent[locale].start.steps.length,
       exchangeItems: foundingContent[locale].exchange.items.length,
       whyMePoints: foundingContent[locale].whyMe.points.map((point) => point.body.length),
+      whyMeIntro: foundingContent[locale].whyMe.intro.length,
       whyMeClosing: foundingContent[locale].whyMe.closing.length,
+      aiIntro: foundingContent[locale].aiQuestion.intro.length,
+      aiSkills: foundingContent[locale].aiQuestion.skills.length,
+      portfolioBody: foundingContent[locale].portfolio.body.length,
     });
 
     expect(shape('en')).toEqual(shape('zh'));
@@ -151,27 +146,14 @@ describe('public copy guardrails', () => {
 
     expect(aboutZh).toContain('將近 100 小時');
     expect(homeContent.zh.about.lines.join('')).toContain('將近 100 小時');
-    expect(collectStrings(foundingContent.zh.whyMe).join('')).toContain('將近 100 小時');
-    expect(collectStrings(foundingContent.zh.whyMe).join('')).toContain('每週約 20 小時');
+    expect(homeContent.zh.about.lines.join('')).toContain('每週約 20 小時');
   });
 
-  // Offer headlines follow the legacy pattern: who leads | what you get (decision Q143).
-  it('keeps each offer headline on its legacy hook', () => {
+  // APCS leads (decision Q177); its headline keeps the Q143 hook.
+  it('keeps the APCS headline on its hook and shows the notice on Home', () => {
     expect(foundingContent.zh.intentutorapcs.title).toContain('工程師帶你升學');
-
-    const hooks: Record<string, string> = {
-      gatheread: '各路強者助你破局',
-      lifecogamer: '斜槓老爸帶練升級',
-      genesiskills: '產品人陪你設計',
-    };
-
-    for (const offer of foundingContent.zh.adults.offers) {
-      expect(offer.headline).toContain(hooks[offer.offer]);
-    }
-
-    for (const offer of foundingContent.en.adults.offers) {
-      expect(offer.headline.trim()).not.toBe('');
-    }
+    expect(homeContent.zh.founding.disclaimer).toBe(APCS_DISCLAIMER_ZH);
+    expect(homeContent.en.founding.disclaimer).toMatch(/not affiliated/);
   });
 
   // KL's wording (Q144): why he registered, never a bare "I registered for 3/14".

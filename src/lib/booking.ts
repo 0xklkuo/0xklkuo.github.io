@@ -28,9 +28,8 @@ export const BOOKING_OFFERS = [
 ] as const;
 export type BookingOffer = (typeof BOOKING_OFFERS)[number];
 
-// Offers with their own block and booking button on the Founding page.
-// intentutorepo (學習歷程陪跑) is reserved: add it here, to BOOKING_PLACEMENTS,
-// and to the Founding copy when the offer opens.
+// Offers listed on the Founding page. intentutorepo (學習歷程陪跑) has its own block
+// there as part of IntenT²utor, so it isn't a separate entry here.
 export const FOUNDING_OFFERS = [
   'intentutorapcs',
   'genesiskills',
@@ -65,9 +64,8 @@ export const BOOKING_PLACEMENTS = [
   'about',
   'founding-top',
   'founding-intentutorapcs',
-  'founding-genesiskills',
-  'founding-lifecogamer',
-  'founding-gatheread',
+  'founding-intentutorepo',
+  'founding-adults',
   'founding-bottom',
 ] as const;
 export type BookingPlacement = (typeof BOOKING_PLACEMENTS)[number];
@@ -82,7 +80,7 @@ export function getBookingEventName(placement: BookingPlacement): string {
   return `book-call-${placement}`;
 }
 
-export function getFoundingOfferPlacement(offer: FoundingOffer): BookingPlacement {
+export function getFoundingOfferPlacement(offer: 'intentutorapcs'): BookingPlacement {
   return `founding-${offer}`;
 }
 

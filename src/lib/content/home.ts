@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n';
+import { APCS_DISCLAIMER_ZH, foundingContent } from './founding';
 
 export type HomeContent = {
   meta: {
@@ -12,6 +13,7 @@ export type HomeContent = {
     title: string;
     lines: string[];
     note: string;
+    disclaimer: string;
     action: string;
   };
   about: {
@@ -35,16 +37,17 @@ export const homeContent: Record<Locale, HomeContent> = {
     founding: {
       title: '創始玩家招募中',
       lines: [
-        '🚀 孩子升學：APCS 衝刺 × 學習歷程陪跑。免費 50 分鐘 APCS 診斷，看孩子卡在哪，寫下三個月練習路線。',
+        '🚀 孩子升學：APCS 衝刺 × 學習歷程陪跑。狂刷題，還是練不上去？免費 50 分鐘 APCS 診斷，看孩子卡在哪，寫下三個月練習路徑。',
         '☄️ 大人進化：AI 轉型顧問 × 能量管理教練 × 讀書私董會，各有一次免費體驗。',
       ],
       note: '2027 年 2 月前，不收任何費用。先回答幾個問題，看看彼此適不適合。',
+      disclaimer: APCS_DISCLAIMER_ZH,
       action: '看創始方案',
     },
     about: {
       title: '關於我',
       lines: [
-        '老爸三刀流：自我 × 家庭 × 事業。',
+        '工程師老爸三刀流：自我 × 家庭 × 事業。',
         '大學畢業後的頭五年，我一週工作將近 100 小時；後來重整人生、和 AI 深度協作，把工時降到每週約 20 小時。',
         '現在把自己踩過的坑，做成給同樣忙的人的解方。',
       ],
@@ -64,16 +67,17 @@ export const homeContent: Record<Locale, HomeContent> = {
     founding: {
       title: 'Founding players wanted',
       lines: [
-        '🚀 For your teen: APCS prep × learning portfolio coaching. A free 50-minute APCS diagnosis to see where your teen gets stuck, plus a written three-month practice route.',
+        '🚀 For your teen: APCS prep × learning portfolio coaching. Grinding problems but not improving? A free 50-minute APCS diagnosis to see where your teen gets stuck, plus a written three-month practice route.',
         '☄️ For you: AI transformation advisory × energy management coaching × book mastermind, each with one free session.',
       ],
       note: 'No fees of any kind before February 2027. First, answer a few questions to see whether we’re a fit.',
+      disclaimer: foundingContent.en.intentutorapcs.disclaimer,
       action: 'See the founding offers',
     },
     about: {
       title: 'About me',
       lines: [
-        'A dad with three swords: self × family × business.',
+        'An engineer dad with three swords: self × family × business.',
         'In my first five years out of college, I worked nearly 100 hours a week. Then I reset my life and worked deeply with AI, bringing my work week down to about 20 hours.',
         'Now I turn the pitfalls I’ve hit into solutions for people just as busy.',
       ],
